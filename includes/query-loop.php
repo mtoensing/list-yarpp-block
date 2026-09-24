@@ -9,6 +9,7 @@
  * - "excludeDisplayed": true  Skip posts already shown by earlier Query Loops in this request.
  * - "requireThumbnail": true  Only posts with a featured image.
  * - "hideEmpty": true         Render nothing, including inner headings, when no posts are found.
+ * - "minPosts": 3             Render nothing when fewer posts are found. Hidden posts don't count as displayed.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -47,29 +48,23 @@ function list_yarpp_block_related_ids( $post_id, $limit )
 }
 
 /**
- * Stores or reads the post IDs displayed by Query Loops in this request.
+ * Returns the post IDs found per Query Loop in this request, keyed by queryId.
  */
-function list_yarpp_block_displayed_ids( $add = array() )
+function &list_yarpp_block_query_posts()
 {
-  static $ids = array();
+  static $posts = array();
 
-  $ids = array_values( array_unique( array_merge( $ids, $add ) ) );
-
-  return $ids;
+  return $posts;
 }
 
 /**
- * Stores or reads the number of posts found per Query Loop in this request.
+ * Returns the post IDs displayed by Query Loops in this request.
  */
-function list_yarpp_block_query_counts( $query_id = null, $count = null )
+function list_yarpp_block_displayed_ids()
 {
-  static $counts = array();
+  $posts = list_yarpp_block_query_posts();
 
-  if ( null !== $query_id && null !== $count ) {
-    $counts[ $query_id ] = $count;
-  }
-
-  return $counts;
+  return $posts ? array_values( array_unique( array_merge( ...array_values( $posts ) ) ) ) : array();
 }
 
 /**
@@ -127,8 +122,9 @@ function list_yarpp_block_track_posts( $posts, $query )
     return $posts;
   }
 
-  list_yarpp_block_query_counts( (int) $query->get( LIST_YARPP_BLOCK_QUERY_VAR ), count( $posts ) );
-  list_yarpp_block_displayed_ids( array_map( 'absint', wp_list_pluck( $posts, 'ID' ) ) );
+  $registry = &list_yarpp_block_query_posts();
+
+  $registry[ (int) $query->get( LIST_YARPP_BLOCK_QUERY_VAR ) ] = array_map( 'absint', wp_list_pluck( $posts, 'ID' ) );
 
   return $posts;
 }
@@ -136,18 +132,32 @@ function list_yarpp_block_track_posts( $posts, $query )
 add_filter( 'the_posts', 'list_yarpp_block_track_posts', 10, 2 );
 
 /**
- * Hides Query Loops with "hideEmpty" when they found no posts.
+ * Hides Query Loops that found fewer posts than "minPosts", or none with "hideEmpty".
  */
 function list_yarpp_block_hide_empty_query( $content, $parsed_block )
 {
-  if ( empty( $parsed_block['attrs']['query']['hideEmpty'] ) ) {
+  $options   = isset( $parsed_block['attrs']['query'] ) ? $parsed_block['attrs']['query'] : array();
+  $min_posts = isset( $options['minPosts'] ) ? absint( $options['minPosts'] ) : 0;
+
+  if ( ! empty( $options['hideEmpty'] ) ) {
+    $min_posts = max( $min_posts, 1 );
+  }
+
+  if ( ! $min_posts ) {
     return $content;
   }
 
   $query_id = isset( $parsed_block['attrs']['queryId'] ) ? (int) $parsed_block['attrs']['queryId'] : 0;
-  $counts   = list_yarpp_block_query_counts();
+  $registry = &list_yarpp_block_query_posts();
+  $found    = isset( $registry[ $query_id ] ) ? count( $registry[ $query_id ] ) : 0;
 
-  return empty( $counts[ $query_id ] ) ? '' : $content;
+  if ( $found >= $min_posts ) {
+    return $content;
+  }
+
+  unset( $registry[ $query_id ] );
+
+  return '';
 }
 
 add_filter( 'render_block_core/query', 'list_yarpp_block_hide_empty_query', 10, 2 );

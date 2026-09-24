@@ -4,7 +4,7 @@ Tags: Gutenberg, block, yarpp, full-site-editing, related posts
 Requires at least: 6.5
 Donate link: https://marc.tv/out/donate
 Tested up to: 7.0
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,10 +27,11 @@ Insert the **YARPP Related Posts** variation of the Query Loop block, or add the
 * `"excludeDisplayed": true` – Excludes posts already shown by Query Loops rendered earlier on the same page.
 * `"requireThumbnail": true` – Only shows posts with a featured image.
 * `"hideEmpty": true` – Hides the whole Query Loop, including headings inside it, if no posts are found.
+* `"minPosts": 3` – Hides the whole Query Loop if fewer posts are found. Posts of a hidden Query Loop are not excluded by `excludeDisplayed`.
 
 Example: related posts followed by the latest posts without duplicates.
 
-`<!-- wp:query {"queryId":1,"query":{"perPage":3,"postType":"post","inherit":false,"related":"yarpp","excludeCurrent":true,"hideEmpty":true}} -->`
+`<!-- wp:query {"queryId":1,"query":{"perPage":3,"postType":"post","inherit":false,"related":"yarpp","excludeCurrent":true,"minPosts":3}} -->`
 `<!-- wp:query {"queryId":2,"query":{"perPage":3,"postType":"post","inherit":false,"excludeCurrent":true,"excludeDisplayed":true}} -->`
 
 The editor preview shows regular posts; the related posts are applied on the frontend.
@@ -49,6 +50,9 @@ The editor preview shows regular posts; the related posts are applied on the fro
 1. Activate the plugin through the 'Plugins' screen in WordPress
 
 == Changelog ==
+= 3.1.0 =
+* Added: Query Loop key minPosts hides a Query Loop that finds fewer posts. Posts of a hidden Query Loop don't count as displayed.
+
 = 3.0.0 =
 * Added: Query Loop integration. YARPP related posts can be displayed with the native Query Loop block.
 * Added: "YARPP Related Posts" Query Loop block variation.
