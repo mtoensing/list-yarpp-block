@@ -1,10 +1,10 @@
 === List YARPP Block ===
 Contributors: MarcDK
 Tags: Gutenberg, block, yarpp, full-site-editing, related posts
-Requires at least: 5.9
+Requires at least: 6.5
 Donate link: https://marc.tv/out/donate
 Tested up to: 7.0
-Stable tag: 2.7.2
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,11 +12,30 @@ Adds a block that lists yarpp related posts.
 
 == Description ==
 
-Adds a block that lists yarpp related posts in Twenty-Twenty-Three. Also provides an option to display the latest posts without the related posts. Works best with full site editing themes.
+Displays YARPP related posts with the native Query Loop block. YARPP only provides the related post IDs, rendering is done by core blocks like Post Template, Post Featured Image and Post Title, so the layout can be styled in the Site Editor.
+
+The legacy List YARPP block is still included for existing sites.
 
 This block **requires** the [YARPP plugin](https://wordpress.org/plugins/yet-another-related-posts-plugin/) and relies on the *yarpp_get_related()* function.
 
-= Features =
+= Query Loop integration =
+
+Insert the **YARPP Related Posts** variation of the Query Loop block, or add these optional keys to the `query` attribute of any Query Loop block:
+
+* `"related": "yarpp"` – Shows the YARPP related posts of the current post in YARPP order.
+* `"excludeCurrent": true` – Excludes the currently viewed post.
+* `"excludeDisplayed": true` – Excludes posts already shown by Query Loops rendered earlier on the same page.
+* `"requireThumbnail": true` – Only shows posts with a featured image.
+* `"hideEmpty": true` – Hides the whole Query Loop, including headings inside it, if no posts are found.
+
+Example: related posts followed by the latest posts without duplicates.
+
+`<!-- wp:query {"queryId":1,"query":{"perPage":3,"postType":"post","inherit":false,"related":"yarpp","excludeCurrent":true,"hideEmpty":true}} -->`
+`<!-- wp:query {"queryId":2,"query":{"perPage":3,"postType":"post","inherit":false,"excludeCurrent":true,"excludeDisplayed":true}} -->`
+
+The editor preview shows regular posts; the related posts are applied on the frontend.
+
+= Legacy block features =
 
 * Gutenberg column width support.
 * The block is not visible in the frontend if no related posts are found.
@@ -30,6 +49,13 @@ This block **requires** the [YARPP plugin](https://wordpress.org/plugins/yet-ano
 1. Activate the plugin through the 'Plugins' screen in WordPress
 
 == Changelog ==
+= 3.0.0 =
+* Added: Query Loop integration. YARPP related posts can be displayed with the native Query Loop block.
+* Added: "YARPP Related Posts" Query Loop block variation.
+* Added: Optional Query Loop keys related, excludeCurrent, excludeDisplayed, requireThumbnail and hideEmpty.
+* Changed: Requires WordPress 6.5 or later.
+* The legacy List YARPP block keeps working.
+
 = 2.7.2 =
 * Prepared release for WordPress 7.0 compatibility.
 
