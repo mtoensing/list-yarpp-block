@@ -31,14 +31,14 @@
 	"keywords": [],
 	"author": "",
 	"devDependencies": {
-		"@wordpress/env": "^10.39.0",
-		"@wordpress/icons": "^11.8.0",
-		"@wordpress/scripts": "^31.7.0"
+		"@wordpress/env": "^12.3.0",
+		"@wordpress/icons": "^21.1.0",
+		"@wordpress/scripts": "^37.3.0"
 	},
 	"dependencies": {
-		"@wordpress/blocks": "^15.15.0",
-		"@wordpress/components": "^32.4.0",
-		"@wordpress/i18n": "^6.15.0",
-		"@wordpress/server-side-render": "^6.18.0"
+		"@wordpress/blocks": "^17.3.0",
+		"@wordpress/components": "^45.1.0",
+		"@wordpress/i18n": "^7.3.0",
+		"@wordpress/server-side-render": "^7.3.0"
 	}
 }
