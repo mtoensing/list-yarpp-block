@@ -4,7 +4,7 @@ Tags: Gutenberg, block, yarpp, full-site-editing, related posts
 Requires at least: 6.5
 Donate link: https://marc.tv/out/donate
 Tested up to: 7.2
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,11 @@ The editor preview shows regular posts; the related posts are applied on the fro
 1. Activate the plugin through the 'Plugins' screen in WordPress
 
 == Changelog ==
+
+= 3.1.1 =
+* Tested with WordPress 7.2.
+* Updated the build tooling and rebuilt the editor assets.
+
 = 3.1.0 =
 * Added: Query Loop key minPosts hides a Query Loop that finds fewer posts. Posts of a hidden Query Loop don't count as displayed.
 

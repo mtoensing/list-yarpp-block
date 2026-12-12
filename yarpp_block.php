@@ -4,7 +4,7 @@
  * Plugin Name: List YARPP Block
  * Plugin URI: https://marc.tv/
  * Description: YARPP Block 
- * Version: 3.1.0
+ * Version: 3.1.1
  * Author: Marc Tönsing
  * Author URI: https://toensing.com
  * Text Domain: list-yarpp-block
